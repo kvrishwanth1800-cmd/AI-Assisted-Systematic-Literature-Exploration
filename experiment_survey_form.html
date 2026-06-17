@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Experiment Survey (Generic + Add Topic)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fff;color:#222}
+.s{max-width:760px;margin:0 auto;padding:16px 0 24px}
+.prog{height:4px;background:#eef2f5;border-radius:2px;margin-bottom:20px;overflow:hidden}
+.pf{height:100%;border-radius:2px;transition:width .3s;background:#006B7D}
+.pg{display:none}.pg.on{display:block}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card-h{font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e9ecef;text-transform:uppercase}
+.ch-blue{color:#0C447C}.ch-teal{color:#085041}.ch-green{color:#27500A}.ch-amber{color:#633806}.ch-purple{color:#3C3489}
+.lbl{display:block;font-size:12px;font-weight:600;color:#495057;margin-bottom:5px}
+.hint{font-size:11px;color:#6c757d;margin-top:3px;line-height:1.4}
+input[type=text],input[type=number],textarea{width:100%;font-size:14px;padding:9px 10px;border:1px solid #ced4da;border-radius:8px;background:#fff;color:#222}
+input[type=number]{max-width:120px}
+textarea{min-height:58px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.f{margin-bottom:12px}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{padding:6px 14px;border:1px solid #ced4da;border-radius:20px;font-size:13px;cursor:pointer;background:#fff;color:#222;transition:all .12s}
+.pill.on{border-color:#006B7D;background:#DFF3F8;color:#085041;font-weight:600}
+.tc{border:1px solid #ced4da;border-radius:10px;padding:11px 14px;cursor:pointer;margin-bottom:7px;transition:all .12s;background:#fff}
+.tc:hover,.tc.on{border-color:#006B7D;background:#DFF3F8}
+.tc .tn{font-size:13px;font-weight:700;color:#085041;margin-bottom:2px}
+.tc .td{font-size:11.5px;color:#495057;line-height:1.45}
+.auto-box{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f8f9fa;border-radius:10px;padding:10px 12px;border:1px dashed #ced4da}
+.auto-box strong{color:#0C447C}
+.small-badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#E6F1FB;color:#0C447C}
+.mbox{background:#f8f9fa;border-radius:10px;padding:10px 12px}
+.mbox label{font-size:11px;color:#495057;display:block;margin-bottom:4px}
+.mbox input[type=number]{width:100%;border:none;background:transparent;font-size:18px;font-weight:700;color:#222;padding:0;max-width:none}
+.mbox .u{font-size:10px;color:#6c757d;margin-top:2px;line-height:1.35}
+.nb{font-size:10px;padding:1px 6px;border-radius:8px;font-weight:700;margin-left:3px}.nb-a{background:#FFF5E0;color:#633806}.nb-t{background:#DFF3F8;color:#085041}
+.mgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.nr{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #e9ecef}.nr:last-child{border-bottom:none}
+.nq{flex:1;font-size:12.5px;color:#222}.nq small{display:block;font-size:11px;color:#6c757d}
+.nv{font-size:13px;font-weight:700;min-width:32px;text-align:right;color:#222}
+.avg-r{background:#f8f9fa;border-radius:10px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.cmp-row{display:flex;align-items:stretch;margin-bottom:6px;border:1px solid #e3e6ea;border-radius:10px;overflow:hidden;font-size:12.5px}
+.cmp-lbl{padding:9px 12px;background:#f8f9fa;width:40%;font-weight:700;color:#495057;display:flex;align-items:center}
+.cmp-a,.cmp-b{padding:8px 12px;flex:1;border-left:1px solid #e3e6ea}
+.cmp-hd{font-size:10px;color:#6c757d;margin-bottom:2px;text-transform:uppercase}
+.cmp-v{font-size:14px;font-weight:700;color:#222}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.btn{padding:10px 22px;font-size:13px;font-weight:700;border-radius:8px;cursor:pointer;border:1px solid #ced4da;background:#fff;color:#222}.btn:hover{background:#f8f9fa}
+.btn.p{background:#006B7D;color:#fff;border:none}.btn.p:hover{opacity:.92}
+.pgl{font-size:12px;color:#6c757d}
+.done-c{text-align:center;padding:28px 12px}
+.sum-t{width:100%;border-collapse:collapse;font-size:12.5px;text-align:left;margin:14px 0}
+.sum-t tr.sec td{background:#f8f9fa;font-size:11px;font-weight:700;color:#6c757d;padding:5px 10px;text-transform:uppercase}
+.sum-t td{padding:6px 10px;border-bottom:1px solid #e9ecef;color:#222;vertical-align:top}.sum-t td:first-child{color:#495057;width:55%}
+.dl-btn{margin-top:12px;padding:10px 28px;background:#006B7D;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700}
+.ok-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;background:#EAF3DE;color:#3B6D11;margin-left:6px}
+.warn-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;background:#FFF5E0;color:#633806;margin-left:6px}
+.info-box{background:#DFF3F8;border-left:3px solid #0F6E56;border-radius:0 8px 8px 0;padding:10px 12px;font-size:12px;color:#085041;line-height:1.5;margin-bottom:12px}
+.warn-box{background:#FFF5E0;border-left:3px solid #BA7517;border-radius:0 8px 8px 0;padding:10px 12px;font-size:12px;color:#633806;line-height:1.5;margin-bottom:12px}
+.err{display:none;background:#FCEBEB;border-left:3px solid #A32D2D;border-radius:0 8px 8px 0;padding:9px 12px;font-size:12px;color:#8a1f1f;line-height:1.5;margin-top:10px}
+@media (max-width: 720px){.g2,.g3,.mgrid{grid-template-columns:1fr}.cmp-row{flex-direction:column}.cmp-lbl{width:100%}}
+</style>
+</head>
+<body>
+<div class="s">
+  <div class="prog"><div class="pf" id="pf" style="width:20%"></div></div>
+
+  <div class="pg on" id="s0">
+    <div class="card">
+      <div class="card-h ch-blue">Participant information</div>
+      <div class="g2">
+        <div class="f"><label class="lbl">Name</label><input id="name" type="text" placeholder="Full name"></div>
+        <div class="f"><label class="lbl">Student ID</label><input id="sid" type="text" placeholder="e.g. 1010746"></div>
+      </div>
+      <div class="f">
+        <label class="lbl">Gemini API connected in notebook?</label>
+        <div class="pills" id="gem-g">
+          <div class="pill" onclick="pick(this,'gem','yes')">Yes — Gemini connected</div>
+          <div class="pill" onclick="pick(this,'gem','no')">No — offline / TF-IDF</div>
+        </div>
+      </div>
+      <div class="f">
+        <label class="lbl">SBERT installed in notebook?</label>
+        <div class="pills" id="sbert-g">
+          <div class="pill" onclick="pick(this,'sbert','yes')">Yes — sentence-transformers</div>
+          <div class="pill" onclick="pick(this,'sbert','no')">No — TF-IDF fallback</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h ch-teal">Assigned participant slot + sub-topic</div>
+      <p style="font-size:12.5px;color:#495057;line-height:1.55;margin-bottom:10px">
+        Pick the assigned topic card below. This version is generic and reusable across different groups: it starts with 5 topic cards, and you can also add custom topics on this page for other cohorts or experiments.
+      </p>
+      <div class="info-box">The selected topic card auto-fills the condition order. You can also add a new topic card below if your group uses a different topic set.</div>
+      <div id="topic-list"></div>
+      <div class="auto-box">
+        <div>
+          <div style="font-size:11px;color:#6c757d;margin-bottom:3px">Auto-filled condition order</div>
+          <strong id="ord-label">Select your assigned participant slot first</strong>
+        </div>
+        <span class="small-badge" id="ord-code">—</span>
+      </div>
+
+      <div style="margin-top:14px;padding-top:14px;border-top:1px dashed #ced4da">
+        <div class="lbl" style="margin-bottom:8px">Add a new topic card (optional)</div>
+        <div class="hint" style="margin-bottom:10px">Use this if your group has a different topic or an extra participant slot. The new topic will be added to the selectable list above.</div>
+        <div class="g2">
+          <div class="f">
+            <label class="lbl">Slot label</label>
+            <input id="new_slot_label" type="text" placeholder="e.g. Participant slot 6 or Group B slot 2">
+            <div class="hint">Leave blank to auto-create the next participant slot.</div>
+          </div>
+          <div class="f">
+            <label class="lbl">Condition order for this new topic</label>
+            <div class="pills" id="new-ord-g">
+              <div class="pill" onclick="pick(this,'new_ord','AB')">Traditional first, then AI</div>
+              <div class="pill" onclick="pick(this,'new_ord','BA')">AI first, then Traditional</div>
+            </div>
+          </div>
+        </div>
+        <div class="f">
+          <label class="lbl">New topic title</label>
+          <input id="new_topic_title" type="text" placeholder="e.g. Multimodal AI for schizophrenia monitoring">
+        </div>
+        <div class="f">
+          <label class="lbl">New topic description</label>
+          <textarea id="new_topic_desc" placeholder="Briefly describe what this topic covers."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" type="button" onclick="addTopic()">Add topic card</button>
+          <span class="hint" id="add-topic-msg" style="align-self:center"></span>
+        </div>
+      </div>
+
+      <div class="err" id="err-s0"></div>
+    </div>
+  </div>
+
+  <div class="pg" id="s1">
+    <div class="card">
+      <div class="card-h ch-blue">Round 1 — Traditional manual SLR (20 min)</div>
+      <div class="warn-box">Write keywords from memory → search Google Scholar → screen 10 papers → fill NASA-TLX immediately.</div>
+      <div class="g3">
+        <div class="f"><label class="lbl">Keywords written</label><input id="a_kw" type="number" min="1" max="30" placeholder="e.g. 8"><div class="hint">From memory only</div></div>
+        <div class="f"><label class="lbl">Papers marked IN</label><input id="a_inc" type="number" min="0" max="10" placeholder="e.g. 4"><div class="hint">Out of 10 papers</div></div>
+        <div class="f"><label class="lbl">Screening time (min)</label><input id="a_time" type="number" min="0" max="20" step="0.5" placeholder="e.g. 9"><div class="hint">Title + abstract screening time</div></div>
+      </div>
+      <div class="f"><label class="lbl">3 keywords you wrote (examples)</label><input id="a_kw_ex" type="text" placeholder="e.g. depression NLP, sentiment mental health, BERT psychiatry"></div>
+      <div class="err" id="err-s1"></div>
+    </div>
+    <div class="card">
+      <div class="card-h ch-amber">NASA-TLX — after Round 1 (fill immediately)</div>
+      <div id="nasa-a"></div>
+      <div class="avg-r"><span style="font-size:12px;color:#495057">Average score</span><span style="font-size:18px;font-weight:700;color:#222" id="avg-a">—</span></div>
+    </div>
+  </div>
+
+  <div class="pg" id="s2">
+    <div class="card">
+      <div class="card-h ch-teal">Round 2 — AI Pipeline (20 min)</div>
+      <div class="info-box">Run all notebook cells from top to bottom. Only edit <code>TOPIC</code> in Cell 1 to exactly match your selected sub-topic. Then copy the outputs below.</div>
+      <div class="mgrid">
+        <div class="mbox"><label>QDI <span class="nb nb-a">Cell 2</span></label><input id="b_qdi" type="number" step="0.001" min="0" max="1" placeholder="e.g. 0.78"><div class="u">keyword diversity · target ≥ 0.40</div></div>
+        <div class="mbox"><label>CB <span class="nb nb-a">Cell 3</span></label><input id="b_cb" type="number" step="0.001" min="0" max="1" placeholder="e.g. 0.82"><div class="u">concept breadth · target ≥ 0.10</div></div>
+        <div class="mbox"><label>N papers retrieved <span class="nb nb-a">Cell 3</span></label><input id="b_papers" type="number" min="0" placeholder="e.g. 248"><div class="u">real papers from OpenAlex</div></div>
+        <div class="mbox"><label>TC <span class="nb nb-t">Cell 5</span></label><input id="b_tc" type="number" step="0.0001" placeholder="e.g. 0.19"><div class="u">topic coherence · target ≥ 0.15</div></div>
+        <div class="mbox"><label>TD <span class="nb nb-t">Cell 5</span></label><input id="b_td" type="number" step="0.0001" min="0" max="1" placeholder="e.g. 0.91"><div class="u">topic diversity · target ≥ 0.70</div></div>
+        <div class="mbox"><label>N clusters (k) <span class="nb nb-t">Cell 5</span></label><input id="b_k" type="number" min="2" max="12" placeholder="e.g. 7"><div class="u">topic groups found</div></div>
+        <div class="mbox"><label>WSS@95 <span class="nb nb-t">Cell 6</span></label><input id="b_wss" type="number" step="0.001" min="0" max="1" placeholder="e.g. 0.38"><div class="u">screening saved · target ≥ 0.30</div></div>
+        <div class="mbox"><label>N included <span class="nb nb-t">Cell 6</span></label><input id="b_inc" type="number" min="0" placeholder="e.g. 41"><div class="u">papers marked INCLUDE</div></div>
+        <div class="mbox"><label>Screening time (min) <span class="nb nb-t">Cell 6</span></label><input id="b_time" type="number" step="0.1" min="0" placeholder="e.g. 1.2"><div class="u">pipeline screening time</div></div>
+      </div>
+      <div style="margin-top:12px" class="f"><label class="lbl">2 keywords Gemini generated that you did NOT write manually</label><input id="b_ai_kw" type="text" placeholder="e.g. affective computing, digital phenotyping"></div>
+      <div class="f"><label class="lbl">Did the AI find a theme cluster you did not identify manually?</label>
+        <div class="pills" id="th-g"><div class="pill" onclick="pick(this,'th','yes')">Yes</div><div class="pill" onclick="pick(this,'th','no')">No</div></div>
+      </div>
+      <div class="err" id="err-s2"></div>
+    </div>
+    <div class="card">
+      <div class="card-h ch-amber">NASA-TLX — after Round 2 (fill immediately)</div>
+      <div id="nasa-b"></div>
+      <div class="avg-r"><span style="font-size:12px;color:#495057">Average score</span><span style="font-size:18px;font-weight:700;color:#222" id="avg-b">—</span></div>
+    </div>
+  </div>
+
+  <div class="pg" id="s3">
+    <div class="card">
+      <div class="card-h ch-green">Round 3 — Comparison (auto-filled)</div>
+      <p style="font-size:12.5px;color:#495057;line-height:1.55;margin-bottom:14px">Your Round 1 vs Round 2 results side by side — calculated from your entries. Manual baseline rows are labeled clearly as baseline/reference rather than measured topic-model metrics.</p>
+      <div id="cmp-rows"></div>
+    </div>
+    <div class="card">
+      <div class="card-h ch-purple">Two reflection questions</div>
+      <div class="f"><label class="lbl">What did the AI find that surprised you most?</label><textarea id="q1" placeholder="e.g. It found papers on digital phenotyping I'd never heard of..."></textarea></div>
+      <div class="f"><label class="lbl">Which round felt easier and why?</label><textarea id="q2" placeholder="e.g. Round 2 — I only had to run the notebook and interpret outputs."></textarea></div>
+      <div class="err" id="err-s3"></div>
+    </div>
+  </div>
+
+  <div class="pg" id="s4">
+    <div class="done-c">
+      <div style="width:48px;height:48px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:18px;font-weight:700;color:#1D9E75">✓</div>
+      <p style="font-size:17px;font-weight:700;color:#222;margin-bottom:6px">Survey complete</p>
+      <p style="font-size:13px;color:#495057;margin-bottom:18px">Download your CSV and send it to your team coordinator, who will merge results and run the stats script.</p>
+      <div style="background:#f8f9fa;border-radius:12px;padding:14px;max-width:460px;margin:0 auto"><table class="sum-t" id="sum-t"></table></div>
+      <div><button class="dl-btn" onclick="dl()">Download CSV</button></div>
+      <p style="font-size:11px;color:#6c757d;margin-top:10px">File name format: <code>YourName_survey.csv</code></p>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <button class="btn" id="bk" onclick="go(cur-1)" style="visibility:hidden">Back</button>
+    <span class="pgl" id="pgl">Step 1 of 5 — Setup</span>
+    <button class="btn p" id="nx" onclick="go(cur+1)">Next</button>
+  </div>
+</div>
+
+<script>
+let cur = 0;
+const picked = {};
+let topic = '';
+let assignedPerson = '';
+const TOPICS = [
+  {id:'P1', p:'Participant slot 1', n:'NLP for depression detection', d:'Text-based ML for identifying depression from clinical notes, social media, or patient speech.', order:'AB', orderLabel:'Traditional first, then AI'},
+  {id:'P2', p:'Participant slot 2', n:'AI for anxiety disorder diagnosis', d:'Machine learning classifiers using wearables, EHR data, or self-reported questionnaires.', order:'AB', orderLabel:'Traditional first, then AI'},
+  {id:'P3', p:'Participant slot 3', n:'Speech analysis for bipolar detection', d:'Acoustic and linguistic features from speech to detect manic or depressive episodes.', order:'AB', orderLabel:'Traditional first, then AI'},
+  {id:'P4', p:'Participant slot 4', n:'Deep learning for PTSD classification', d:'Neural networks classifying PTSD severity from text narratives or physiological signals.', order:'BA', orderLabel:'AI first, then Traditional'},
+  {id:'P5', p:'Participant slot 5', n:'LLMs for mental health chatbots', d:'Conversational AI providing CBT, mood tracking, or crisis intervention support.', order:'BA', orderLabel:'AI first, then Traditional'},
+];
+
+function g(id){ const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function gn(id){ const v = parseFloat(g(id)); return Number.isNaN(v) ? null : v; }
+function showErr(id, msg){ const el = document.getElementById(id); el.textContent = msg; el.style.display = 'block'; }
+function hideErr(id){ const el = document.getElementById(id); el.style.display = 'none'; el.textContent = ''; }
+function pick(el,key,val){ el.closest('.pills').querySelectorAll('.pill').forEach(p => p.classList.remove('on')); el.classList.add('on'); picked[key] = val; }
+function orderLabelFromCode(code){ return code === 'BA' ? 'AI first, then Traditional' : 'Traditional first, then AI'; }
+
+function buildTopics(){
+  const c = document.getElementById('topic-list');
+  c.innerHTML = '';
+  TOPICS.forEach((t, i) => {
+    const d = document.createElement('div');
+    d.className = 'tc';
+    d.id = 'tc' + i;
+    d.innerHTML = `<div class="tn">${t.p} — ${t.n}</div><div class="td">${t.d}</div>`;
+    d.onclick = () => {
+      document.querySelectorAll('.tc').forEach(x => x.classList.remove('on'));
+      d.classList.add('on');
+      topic = t.n;
+      assignedPerson = t.p;
+      picked.ord = t.order;
+      document.getElementById('ord-label').textContent = t.orderLabel;
+      document.getElementById('ord-code').textContent = t.order;
+      hideErr('err-s0');
+    };
+    c.appendChild(d);
+  });
+}
+
+function nextSlotLabel(){ return 'Participant slot ' + (TOPICS.length + 1); }
+
+function clearNewTopicForm(){
+  document.getElementById('new_slot_label').value = '';
+  document.getElementById('new_topic_title').value = '';
+  document.getElementById('new_topic_desc').value = '';
+  picked.new_ord = '';
+  const group = document.getElementById('new-ord-g');
+  if(group) group.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+}
+
+function addTopic(){
+  const slotLabel = g('new_slot_label') || nextSlotLabel();
+  const topicTitle = g('new_topic_title');
+  const topicDesc = g('new_topic_desc');
+  const orderCode = picked.new_ord || 'AB';
+  const msg = document.getElementById('add-topic-msg');
+  if(!topicTitle){ msg.textContent = 'Please enter a topic title first.'; msg.style.color = '#8a1f1f'; return; }
+  if(TOPICS.some(t => t.p.toLowerCase() === slotLabel.toLowerCase() || t.n.toLowerCase() === topicTitle.toLowerCase())){
+    msg.textContent = 'That slot label or topic already exists. Use a different one.'; msg.style.color = '#8a1f1f'; return;
+  }
+  TOPICS.push({ id: 'P' + (TOPICS.length + 1), p: slotLabel, n: topicTitle, d: topicDesc || 'Custom topic added on page 1.', order: orderCode, orderLabel: orderLabelFromCode(orderCode) });
+  buildTopics();
+  clearNewTopicForm();
+  msg.textContent = 'New topic card added successfully.';
+  msg.style.color = '#085041';
+}
+
+const NQS = [
+  ['Mental demand','How much thinking was required?'],
+  ['Physical demand','How much physical effort?'],
+  ['Temporal demand','How rushed did you feel?'],
+  ['Performance','How successful? (0=perfect, 100=failed)'],
+  ['Effort','How hard did you have to work?'],
+  ['Frustration','How stressed or irritated?'],
+];
+function makeNasa(cid,pfx,avgId){
+  const c = document.getElementById(cid); c.innerHTML = '';
+  NQS.forEach(([l,h],i) => {
+    const id = pfx + '_n' + (i+1);
+    const row = document.createElement('div'); row.className = 'nr';
+    row.innerHTML = `<div class="nq"><span style="font-weight:700">${l}</span><small>${h}</small></div><div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span style="font-size:11px;color:#6c757d">0</span><input type="range" id="${id}" min="0" max="100" step="5" value="50" style="width:110px" oninput="upd('${pfx}','${avgId}')"><span style="font-size:11px;color:#6c757d">100</span></div><div class="nv" id="${id}_v">50</div>`;
+    c.appendChild(row);
+  });
+  upd(pfx,avgId);
+}
+function upd(pfx,avgId){
+  let s = 0;
+  for(let i=1;i<=6;i++){
+    const el = document.getElementById(pfx + '_n' + i); const v = parseInt(el.value, 10); document.getElementById(pfx + '_n' + i + '_v').textContent = v; s += v;
+  }
+  const avg = Math.round(s/6); document.getElementById(avgId).textContent = avg + ' / 100'; return avg;
+}
+function getNasa(pfx){ let s = 0; for(let i=1;i<=6;i++){ const el = document.getElementById(pfx + '_n' + i); if(el) s += parseInt(el.value, 10); } return Math.round(s/6); }
+
+function badge(v,target){ if(v === null) return '—'; const pass = v >= target; return `${v.toFixed(4)}<span class="${pass ? 'ok-badge':'warn-badge'}">${pass ? 'pass':'below'}</span>`; }
+function buildCompare(){
+  const ta = gn('a_time'), tb = gn('b_time'); const na = getNasa('a'), nb = getNasa('b');
+  const rows = [
+    ['Assigned order', picked.ord === 'AB' ? 'Traditional→AI' : 'AI→Traditional', picked.ord === 'AB' ? 'Traditional→AI' : 'AI→Traditional'],
+    ['Keywords / terms', g('a_kw') || '—', '25 (Gemini keyword matrix)'],
+    ['Screening time', ta !== null ? ta + ' min' : '—', tb !== null ? tb + ' min' : '—'],
+    ['Time saved', '—', (ta !== null && tb !== null) ? (ta - tb).toFixed(1) + ' min saved' : '—'],
+    ['Papers IN / included', g('a_inc') || '—', g('b_inc') || '—'],
+    ['NASA-TLX cognitive load', na + ' / 100', nb + ' / 100'],
+    ['QDI (keyword diversity)', 'baseline / not measured in manual round', gn('b_qdi') !== null ? badge(gn('b_qdi'),0.40) : '—'],
+    ['CB (concept breadth)', 'baseline / not measured in manual round', gn('b_cb') !== null ? badge(gn('b_cb'),0.10) : '—'],
+    ['TC (topic coherence)', 'baseline / not measured in manual round', gn('b_tc') !== null ? badge(gn('b_tc'),0.15) : '—'],
+    ['TD (topic diversity)', 'baseline / not measured in manual round', gn('b_td') !== null ? badge(gn('b_td'),0.70) : '—'],
+    ['WSS@95 (screening saved)', 'baseline / not measured in manual round', gn('b_wss') !== null ? badge(gn('b_wss'),0.30) : '—'],
+  ];
+  const c = document.getElementById('cmp-rows'); c.innerHTML = '';
+  rows.forEach(([label,av,bv]) => { const row = document.createElement('div'); row.className = 'cmp-row'; row.innerHTML = `<div class="cmp-lbl">${label}</div><div class="cmp-a"><div class="cmp-hd">Round 1 — Traditional</div><div class="cmp-v">${av}</div></div><div class="cmp-b"><div class="cmp-hd">Round 2 — AI</div><div class="cmp-v">${bv}</div></div>`; c.appendChild(row); });
+}
+
+const LABELS = ['Setup','Round 1','Round 2','Compare','Done'];
+function validateStep(n){
+  if(n === 1){
+    if(!g('name')){ showErr('err-s0','Please enter your name.'); return false; }
+    if(!g('sid')){ showErr('err-s0','Please enter your student ID.'); return false; }
+    if(!topic){ showErr('err-s0','Please select your assigned participant slot/topic card.'); return false; }
+    if(!picked.gem){ showErr('err-s0','Please indicate whether Gemini is connected.'); return false; }
+    if(!picked.sbert){ showErr('err-s0','Please indicate whether SBERT is installed.'); return false; }
+    hideErr('err-s0');
+  }
+  if(n === 2){ if(gn('a_kw') === null || gn('a_inc') === null || gn('a_time') === null || !g('a_kw_ex')){ showErr('err-s1','Please complete all Round 1 fields before continuing.'); return false; } hideErr('err-s1'); }
+  if(n === 3){ const required = ['b_qdi','b_cb','b_papers','b_tc','b_td','b_k','b_wss','b_inc','b_time']; if(required.some(id => gn(id) === null) || !g('b_ai_kw') || !picked.th){ showErr('err-s2','Please complete all Round 2 metrics and answer the theme-cluster question.'); return false; } hideErr('err-s2'); }
+  if(n === 4){ if(!g('q1') || !g('q2')){ showErr('err-s3','Please answer both reflection questions before submitting.'); return false; } hideErr('err-s3'); }
+  return true;
+}
+function go(n){
+  if(n < 0 || n > 4) return; if(n > cur && !validateStep(n)) return; if(n === 3) buildCompare(); if(n === 4) buildSum();
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on')); document.getElementById('s' + n).classList.add('on'); cur = n;
+  document.getElementById('pf').style.width = (((n + 1) / 5) * 100) + '%'; document.getElementById('bk').style.visibility = n === 0 ? 'hidden' : 'visible'; document.getElementById('nx').textContent = n === 3 ? 'Submit' : 'Next'; document.getElementById('nx').style.display = n === 4 ? 'none' : ''; document.getElementById('pgl').textContent = 'Step ' + (n + 1) + ' of 5 — ' + LABELS[n];
+}
+function buildSum(){
+  const rows = [
+    ['sec','About you'], ['participant_name', g('name')], ['student_id', g('sid')], ['assigned_slot', assignedPerson], ['sub_topic', topic], ['condition_order', picked.ord === 'AB' ? 'Traditional→AI' : 'AI→Traditional'], ['gemini_connected', picked.gem || '—'], ['sbert_used', picked.sbert || '—'], ['sec','Round 1 — Traditional'], ['n_keywords_A', g('a_kw') || '—'], ['n_included_A', g('a_inc') || '—'], ['screening_time_A', (g('a_time') || '—') + ' min'], ['nasa_tlx_A', getNasa('a') + ' / 100'], ['sec','Round 2 — AI Pipeline'], ['qdi_B', g('b_qdi') || '—'], ['cb_B', g('b_cb') || '—'], ['tc_B', g('b_tc') || '—'], ['td_B', g('b_td') || '—'], ['wss95_B', g('b_wss') || '—'], ['n_included_B', g('b_inc') || '—'], ['screening_time_B', (g('b_time') || '—') + ' min'], ['nasa_tlx_B', getNasa('b') + ' / 100'],
+  ];
+  document.getElementById('sum-t').innerHTML = rows.map(([k,v]) => k === 'sec' ? `<tr class="sec"><td colspan="2">${v}</td></tr>` : `<tr><td>${k}</td><td style="font-weight:700">${v}</td></tr>`).join('');
+}
+function qcsv(s){ return '"' + String(s).replace(/"/g, '""') + '"'; }
+function dl(){
+  const na = i => document.getElementById('a_n' + i)?.value || ''; const nb = i => document.getElementById('b_n' + i)?.value || '';
+  const headers = ['participant','student_id','assigned_slot','sub_topic','condition_order','gemini_connected','sbert_used','n_keywords_A','n_included_A','screening_time_A','keywords_example_A','nasa_a1','nasa_a2','nasa_a3','nasa_a4','nasa_a5','nasa_a6','nasa_tlx_A','qdi_B','cb_B','tc_B','td_B','wss95_B','n_included_B','n_papers_retrieved_B','n_clusters_B','screening_time_B','ai_keywords_B','ai_found_new_theme','nasa_b1','nasa_b2','nasa_b3','nasa_b4','nasa_b5','nasa_b6','nasa_tlx_B','q1_surprise','q2_easier'];
+  const vals = [qcsv(g('name')), qcsv(g('sid')), qcsv(assignedPerson), qcsv(topic), qcsv(picked.ord || ''), qcsv(picked.gem || ''), qcsv(picked.sbert || ''), g('a_kw'), g('a_inc'), g('a_time'), qcsv(g('a_kw_ex')), na(1), na(2), na(3), na(4), na(5), na(6), getNasa('a'), g('b_qdi'), g('b_cb'), g('b_tc'), g('b_td'), g('b_wss'), g('b_inc'), g('b_papers'), g('b_k'), g('b_time'), qcsv(g('b_ai_kw')), qcsv(picked.th || ''), nb(1), nb(2), nb(3), nb(4), nb(5), nb(6), getNasa('b'), qcsv(g('q1')), qcsv(g('q2'))];
+  const csv = headers.join(',') + '\n' + vals.join(','); const fn = (g('name') || 'participant').replace(/\s+/g,'_') + '_survey.csv'; const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = fn; a.click(); URL.revokeObjectURL(url);
+}
+buildTopics(); makeNasa('nasa-a','a','avg-a'); makeNasa('nasa-b','b','avg-b'); go(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+streamlit>=1.28.0
+numpy
+scikit-learn
+matplotlib
+sentence-transformers
+google-genai
+rank-bm25
+pandas

@@ -1,0 +1,282 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.w{max-width:720px;margin:0 auto;padding:16px 0}
+.section{margin-bottom:24px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 20px;margin-bottom:10px}
+.card-hd{font-size:13px;font-weight:500;padding-bottom:10px;margin-bottom:12px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.blue-hd{color:#0C447C}.teal-hd{color:#085041}.green-hd{color:#27500A}.amber-hd{color:#633806}.purple-hd{color:#3C3489}
+.step-row{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.step-row:last-child{border-bottom:none}
+.step-num{min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.sn-blue{background:#E6F1FB;color:#0C447C}
+.sn-teal{background:#DFF3F8;color:#085041}
+.sn-green{background:#EAF3DE;color:#27500A}
+.sn-amber{background:#FFF5E0;color:#633806}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.step-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.55}
+.tbadge{font-size:11px;padding:2px 7px;border-radius:8px;margin-left:5px;font-weight:500}
+.t-blue{background:#E6F1FB;color:#0C447C}
+.t-teal{background:#DFF3F8;color:#085041}
+.t-amber{background:#FFF5E0;color:#633806}
+.t-green{background:#EAF3DE;color:#27500A}
+.t-red{background:#FCEBEB;color:#A32D2D}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.topic-box{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.t-num{font-size:11px;color:var(--color-text-tertiary);margin-bottom:2px}
+.t-name{font-size:12.5px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.t-desc{font-size:11px;color:var(--color-text-secondary);line-height:1.4}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.order-box{border-radius:var(--border-radius-md);padding:12px 14px}
+.ob-blue{background:#E6F1FB}
+.ob-teal{background:#DFF3F8}
+.ob-blue .oh{font-size:12px;font-weight:500;color:#0C447C;margin-bottom:6px}
+.ob-teal .oh{font-size:12px;font-weight:500;color:#085041;margin-bottom:6px}
+.ob-blue p,.ob-teal p{font-size:12px;color:var(--color-text-primary);line-height:1.5}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.metric-box .mn{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.metric-box .mw{font-size:11px;color:var(--color-text-tertiary)}
+.metric-box .mt{font-size:11px;font-weight:500;color:#085041;margin-top:3px}
+.nasa-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.nasa-item{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--color-text-primary);padding:5px 8px;border-radius:var(--border-radius-md);background:var(--color-background-secondary)}
+.nasa-item span{font-weight:500}
+.warn-box{background:#FFF5E0;border-left:3px solid #BA7517;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:9px 13px;font-size:12px;color:#633806;margin-bottom:8px;line-height:1.5}
+.info-box{background:#DFF3F8;border-left:3px solid #0F6E56;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:9px 13px;font-size:12px;color:#085041;margin-bottom:8px;line-height:1.5}
+.rule-row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-primary)}
+.rule-row:last-child{border-bottom:none}
+.ri{font-weight:500;min-width:16px;color:var(--color-text-secondary)}
+.timeline{display:flex;gap:0;margin:4px 0}
+.tl-seg{flex:1;height:28px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500}
+.tl-a{background:#E6F1FB;color:#0C447C;border-radius:var(--border-radius-md) 0 0 var(--border-radius-md)}
+.tl-b{background:#DFF3F8;color:#085041}
+.tl-c{background:#EAF3DE;color:#27500A;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:6px 0}
+</style>
+
+<div class="w">
+
+<div class="section">
+  <div class="card">
+    <div class="card-hd blue-hd">Experiment overview</div>
+    <div class="timeline">
+      <div class="tl-a">Round 1 — Traditional (20 min)</div>
+      <div class="tl-b">Round 2 — AI Pipeline (20 min)</div>
+      <div class="tl-c">Round 3 — Group compare (20 min)</div>
+    </div>
+    <div style="font-size:11px;color:var(--color-text-tertiary);margin-top:6px;margin-bottom:12px">Total: 60 minutes · Within-subjects · Counterbalanced</div>
+    <div class="order-grid">
+      <div class="order-box ob-blue">
+        <div class="oh">Persons 1, 2, 3</div>
+        <p>Traditional search first<br>then AI Pipeline second</p>
+      </div>
+      <div class="order-box ob-teal">
+        <div class="oh">Persons 4, 5</div>
+        <p>AI Pipeline first<br>then Traditional search second</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <div class="card-hd teal-hd">Sub-topic assignments — each person gets a different one</div>
+    <div class="info-box">Same broad domain (mental health AI) but different angles. This gives 5 independent data points so statistics work.</div>
+    <div class="topic-grid">
+      <div class="topic-box">
+        <div class="t-num">Person 1 — Sri Harsha</div>
+        <div class="t-name">NLP for depression detection</div>
+        <div class="t-desc">Text-based ML from social media, clinical notes, or patient speech</div>
+      </div>
+      <div class="topic-box">
+        <div class="t-num">Person 2 — Liu</div>
+        <div class="t-name">AI for anxiety disorder diagnosis</div>
+        <div class="t-desc">ML classifiers using wearables, EHR data, or questionnaires</div>
+      </div>
+      <div class="topic-box">
+        <div class="t-num">Person 3 — Azlan</div>
+        <div class="t-name">Speech analysis for bipolar detection</div>
+        <div class="t-desc">Acoustic and linguistic features to detect manic or depressive episodes</div>
+      </div>
+      <div class="topic-box">
+        <div class="t-num">Person 4 — Yunan</div>
+        <div class="t-name">Deep learning for PTSD classification</div>
+        <div class="t-desc">Neural networks classifying PTSD severity from text or physiological signals</div>
+      </div>
+      <div class="topic-box" style="grid-column:span 2">
+        <div class="t-num">Person 5 — Tom</div>
+        <div class="t-name">LLMs for mental health chatbots</div>
+        <div class="t-desc">Conversational AI providing CBT, mood tracking, or crisis intervention support</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <div class="card-hd blue-hd">Round 1 — Traditional search <span class="tbadge t-blue">20 min</span></div>
+    <div class="warn-box">Write your keywords from memory only — do not look at papers yet. You have 5 minutes for this.</div>
+    <div class="step-row">
+      <div class="step-num sn-blue">1</div>
+      <div class="step-body">
+        <div class="step-title">Write keywords (5 min)</div>
+        <div class="step-desc">Open a blank document. Write search terms for your sub-topic from memory only. No Google yet. Target: 7–12 keywords. Record how many you wrote.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-blue">2</div>
+      <div class="step-body">
+        <div class="step-title">Search Google Scholar (10 min)</div>
+        <div class="step-desc">Use your keywords to search Google Scholar. Find exactly 10 papers. Do not read them fully — just title and abstract. Note your start time.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-blue">3</div>
+      <div class="step-body">
+        <div class="step-title">Screen 10 papers (5 min)</div>
+        <div class="step-desc">For each paper: read title + abstract → mark IN (relevant) or OUT (not relevant). Count how many you marked IN. Note your total screening time in minutes.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-blue">4</div>
+      <div class="step-body">
+        <div class="step-title">Fill NASA-TLX immediately</div>
+        <div class="step-desc">Before doing anything else, rate your cognitive load on the 6 sliders in the survey form. Do this right now — memory fades fast.</div>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">What to record in the survey</div>
+      <div class="metric-grid">
+        <div class="metric-box"><div class="mn">Keywords written</div><div class="mw">Count from Step 1</div></div>
+        <div class="metric-box"><div class="mn">Papers marked IN</div><div class="mw">Out of 10 papers</div></div>
+        <div class="metric-box"><div class="mn">Screening time</div><div class="mw">Minutes for Step 3</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <div class="card-hd teal-hd">Round 2 — AI pipeline <span class="tbadge t-teal">20 min</span></div>
+    <div class="info-box">Open the Jupyter notebook. The ONLY thing you change is your sub-topic in Cell 1. Run all cells top to bottom.</div>
+    <div class="step-row">
+      <div class="step-num sn-teal">1</div>
+      <div class="step-body">
+        <div class="step-title">Open notebook, edit Cell 1 only</div>
+        <div class="step-desc">Change <code style="font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px">TOPIC = "your sub-topic here"</code> — copy it exactly from the sub-topic assignment above. Your Gemini key should already be in Cell 1.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-teal">2</div>
+      <div class="step-body">
+        <div class="step-title">Run Cell 0 → Cell 1 → Cell 2</div>
+        <div class="step-desc">Cell 2 calls Gemini to generate 25 keywords. Wait for it to finish. Read the keyword matrix — these are the terms the AI generated for your specific topic.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-teal">3</div>
+      <div class="step-body">
+        <div class="step-title">Run Cell 3 → Cell 2b</div>
+        <div class="step-desc">Cell 3 fetches real papers from OpenAlex (needs internet). Cell 2b validates how many of the 25 keywords appear in real papers. Note the CB score from Cell 3 output.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-teal">4</div>
+      <div class="step-body">
+        <div class="step-title">Run Cell 4 → Cell 5 → Cell 6</div>
+        <div class="step-desc">Cell 4 ranks papers by relevance (SBERT). Cell 5 clusters into themes (BERTopic). Cell 6 screens every paper — this is where screening time is measured. Note your start and end time.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-teal">5</div>
+      <div class="step-body">
+        <div class="step-title">Read all 5 metrics from cell output</div>
+        <div class="step-desc">Look at the printed output after each cell runs. Copy the exact numbers into your survey.</div>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">What to record — and which cell to read it from</div>
+      <div class="metric-grid">
+        <div class="metric-box"><div class="mn">QDI</div><div class="mw">Read from Cell 2 output</div><div class="mt">target ≥ 0.40</div></div>
+        <div class="metric-box"><div class="mn">CB</div><div class="mw">Read from Cell 3 output</div><div class="mt">target ≥ 0.10</div></div>
+        <div class="metric-box"><div class="mn">N papers retrieved</div><div class="mw">Read from Cell 3 output</div></div>
+        <div class="metric-box"><div class="mn">TC</div><div class="mw">Read from Cell 5 output</div><div class="mt">target ≥ 0.15</div></div>
+        <div class="metric-box"><div class="mn">TD</div><div class="mw">Read from Cell 5 output</div><div class="mt">target ≥ 0.70</div></div>
+        <div class="metric-box"><div class="mn">N clusters (k)</div><div class="mw">Read from Cell 5 output</div></div>
+        <div class="metric-box"><div class="mn">WSS@95</div><div class="mw">Read from Cell 6 output</div><div class="mt">target ≥ 0.30</div></div>
+        <div class="metric-box"><div class="mn">N papers included</div><div class="mw">Read from Cell 6 output</div></div>
+        <div class="metric-box"><div class="mn">Screening time</div><div class="mw">Time Cell 6 took (min)</div></div>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px">Fill NASA-TLX immediately after Cell 6 finishes</div>
+      <div class="nasa-grid">
+        <div class="nasa-item"><span>Mental demand</span> — how much thinking?</div>
+        <div class="nasa-item"><span>Physical demand</span> — how much effort?</div>
+        <div class="nasa-item"><span>Temporal demand</span> — how rushed?</div>
+        <div class="nasa-item"><span>Performance</span> — 0=perfect, 100=failed</div>
+        <div class="nasa-item"><span>Effort</span> — how hard did you work?</div>
+        <div class="nasa-item"><span>Frustration</span> — how stressed?</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <div class="card-hd green-hd">Round 3 — Group comparison <span class="tbadge t-green">20 min</span></div>
+    <div class="step-row">
+      <div class="step-num sn-green">1</div>
+      <div class="step-body">
+        <div class="step-title">Everyone shares their included paper titles</div>
+        <div class="step-desc">Each person reads out the titles of papers they marked IN during Round 1. Write them down. These are your manual results.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-green">2</div>
+      <div class="step-body">
+        <div class="step-title">Compare Round 1 vs Round 2 numbers</div>
+        <div class="step-desc">Look at the comparison section in the survey — it auto-fills from your entries. Check: Is QDI higher than 0? Is screening time dramatically shorter? Is NASA-TLX lower in Round 2?</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-green">3</div>
+      <div class="step-body">
+        <div class="step-title">Answer 2 reflection questions in the survey</div>
+        <div class="step-desc">What surprised you about what the AI found? Which round felt easier and why? Write 1–2 sentences each.</div>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-num sn-green">4</div>
+      <div class="step-body">
+        <div class="step-title">Download your CSV and send to coordinator</div>
+        <div class="step-desc">Click "Download CSV" in the survey form. File is named <code style="font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px">YourName_survey.csv</code>. Send it to the coordinator who runs <code style="font-size:11px;background:var(--color-background-secondary);padding:1px 5px;border-radius:4px">python stats.py results.csv</code></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <div class="card-hd amber-hd">3 rules to remember</div>
+    <div class="rule-row"><div class="ri">1</div><div>Use your exact sub-topic in both rounds — type it the same way in Google Scholar and in notebook Cell 1.</div></div>
+    <div class="rule-row"><div class="ri">2</div><div>Fill the NASA-TLX immediately after each round — before starting the next one. Memory fades.</div></div>
+    <div class="rule-row"><div class="ri">3</div><div>Do not look at other people's results during your own rounds — keep them independent.</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <div class="card-hd purple-hd">What each metric means in plain English</div>
+    <div class="rule-row"><div class="ri" style="color:#3C3489">QDI</div><div>How diverse are the AI's 25 keywords? 0 = all the same, 1 = completely different topics. Higher = better search coverage.</div></div>
+    <div class="rule-row"><div class="ri" style="color:#3C3489">CB</div><div>How much of the search space did only the AI find? 0 = AI found nothing new, 0.8 = 80% of concepts were AI-discovered.</div></div>
+    <div class="rule-row"><div class="ri" style="color:#3C3489">TC</div><div>Are the topic clusters genuinely coherent? Positive = keywords co-occur in the same papers. Negative = keywords are too generic.</div></div>
+    <div class="rule-row"><div class="ri" style="color:#3C3489">TD</div><div>Are the topic clusters genuinely different from each other? 0.9 = very different clusters. 0.1 = all clusters are about the same thing.</div></div>
+    <div class="rule-row"><div class="ri" style="color:#3C3489">WSS@95</div><div>How many papers did the AI save you from reading while still finding 95% of relevant ones? 0.38 = 38% of papers skipped.</div></div>
+    <div class="rule-row"><div class="ri" style="color:#3C3489">NASA-TLX</div><div>How hard was this task on your brain? 0 = effortless, 100 = maximum stress. Lower in Round 2 = AI reduced cognitive load.</div></div>
+  </div>
+</div>
+
+</div>
